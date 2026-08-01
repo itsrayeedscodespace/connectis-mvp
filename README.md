@@ -1,16 +1,57 @@
-# React + Vite
+# Connectis MVP
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Connectis is a standalone React prototype built with Vite. Everything currently runs in the browser; there is no backend, database, login setup, or `.env` file required.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+You need a current Node.js LTS release (Node 20 or newer) and npm.
 
-## React Compiler
+```bash
+git clone <repository-url>
+cd connectis-mvp
+npm ci
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL printed by Vite (normally `http://localhost:5173`). Press `Ctrl+C` to stop the server.
 
-## Expanding the ESLint configuration
+If the repository is already on your computer, start with `cd connectis-mvp` and run the last two commands.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Before handing off changes
+
+```bash
+npm run lint
+npm run build
+```
+
+The production build is written to `dist/`. To test that build locally:
+
+```bash
+npm run preview
+```
+
+## Project map
+
+- `src/App.jsx` contains nearly all application screens, components, sample data, and styling.
+- `src/main.jsx` starts the React app.
+- `src/index.css` contains global page styles.
+- `src/assets/` contains local images.
+- `public/` contains files copied directly into the build.
+- `vite.config.js` contains Vite configuration. Its relative `base` setting lets the built app work from a subdirectory.
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server with hot reload |
+| `npm run lint` | Check the source with ESLint |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run deploy` | Build and publish `dist/` with `gh-pages` |
+
+## Notes for the next developer
+
+- The current experience uses in-memory/sample data, so browser refreshes reset the app.
+- Google Fonts are loaded over the internet from within `src/App.jsx`; the app still runs offline, but those fonts may fall back.
+- Install dependencies with `npm ci` to reproduce the versions in `package-lock.json`.
+- Do not edit `dist/` or `node_modules/` by hand. Update the source and rebuild instead.
