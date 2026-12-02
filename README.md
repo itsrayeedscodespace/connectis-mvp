@@ -4,7 +4,7 @@ Connectis is a standalone React prototype built with Vite. Everything currently 
 
 ## Run locally
 
-You need a current Node.js LTS release (Node 20 or newer) and npm.
+You need Node.js 24 LTS (see `.nvmrc`) and npm.
 
 ```bash
 git clone <repository-url>
@@ -22,6 +22,7 @@ If the repository is already on your computer, start with `cd connectis-mvp` and
 ```bash
 npm run lint
 npm run build
+npm audit --audit-level=moderate
 ```
 
 The production build is written to `dist/`. To test that build locally:
@@ -55,3 +56,5 @@ npm run preview
 - Google Fonts are loaded over the internet from within `src/App.jsx`; the app still runs offline, but those fonts may fall back.
 - Install dependencies with `npm ci` to reproduce the versions in `package-lock.json`.
 - Do not edit `dist/` or `node_modules/` by hand. Update the source and rebuild instead.
+
+CI runs the same clean-install, lint, production-build and security checks on pushes and pull requests. Dependabot checks npm packages and GitHub Actions weekly.
